@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package diagstream.v1;
+
+import "google/protobuf/timestamp.proto";
+
+message HealthMetricEvent {
+  uint32 schema_version = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  AgentInfo agent = 3;
+  HostInfo host = 4;
+  CpuMetrics cpu = 5;
+  MemoryMetrics memory = 6;
+  SwapMetrics swap = 7;
+  repeated DiskMetrics disk = 8;
+  repeated NetworkMetrics network = 9;
+  repeated SensorMetrics sensors = 10;
+  ProcessMetrics process = 11;
+  HealthStatus health = 12;
+}
+
+message AgentInfo {
+  string id = 1;
+  string version = 2;
+}
+
+message HostInfo {
+  optional string hostname = 1;
+  optional string os = 2;
+  optional string os_version = 3;
+  optional string kernel_version = 4;
+  string arch = 5;
+  string environment = 6;
+  string region = 7;
+  uint64 uptime_seconds = 8;
+  uint64 boot_time_epoch_seconds = 9;
+}
+
+message CpuMetrics {
+  float usage_percent = 1;
+  uint64 logical_cores = 2;
+  optional uint64 physical_cores = 3;
+  optional uint64 frequency_mhz = 4;
+  repeated float per_core_usage_percent = 5;
+}
+
+message MemoryMetrics {
+  uint64 total_bytes = 1;
+  uint64 used_bytes = 2;
+  uint64 available_bytes = 3;
+  float usage_percent = 4;
+}
+
+message SwapMetrics {
+  uint64 total_bytes = 1;
+  uint64 used_bytes = 2;
+  float usage_percent = 3;
+}
+
+message DiskMetrics {
+  string name = 1;
+  string mount = 2;
+  string file_system = 3;
+  uint64 total_bytes = 4;
+  uint64 available_bytes = 5;
+  uint64 used_bytes = 6;
+  float usage_percent = 7;
+}
+
+message NetworkMetrics {
+  string interface = 1;
+  double rx_bytes_per_sec = 2;
+  double tx_bytes_per_sec = 3;
+  uint64 rx_total_bytes = 4;
+  uint64 tx_total_bytes = 5;
+  string mac_address = 6;
+  string operational_state = 7;
+}
+
+message SensorMetrics {
+  string label = 1;
+  optional float temperature_celsius = 2;
+  optional float max_celsius = 3;
+  optional float critical_celsius = 4;
+}
+
+message ProcessMetrics {
+  uint64 count = 1;
+}
+
+message HealthStatus {
+  string status = 1;
+  repeated string warnings = 2;
+}

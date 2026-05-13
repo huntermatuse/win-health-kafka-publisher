@@ -1,0 +1,11 @@
+[kafka]
+bootstrap_servers = "localhost:9092"
+topic = "host.health.metrics.v1"
+client_id = "windows-health-agent"
+compression_type = "gzip"
+
+[agent]
+id = "win-agent-001"
+environment = "dev"
+region = "local"
+sample_interval_seconds = 5
